@@ -1,42 +1,30 @@
 package com.hotel.entities;
 
 import jakarta.persistence.*;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
-@Table(name = "utilisateurs")
+@Table(name = "utilisateur")
 public class Utilisateur {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_utilisateur")
-    private int idUtilisateur;
+    private Long id;
 
-    @Column(name = "nom", nullable = false, length = 100)
     private String nom;
-
-    @Column(name = "prenom", nullable = false, length = 100)
     private String prenom;
 
-    @Column(name = "email", nullable = false, unique = true, length = 150)
+    @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(name = "mot_de_passe", nullable = false, length = 255)
+    @Column(nullable = false)
     private String motDePasse;
 
-    @Column(name = "role", nullable = false, length = 50)
-    private String role; // "Client", "Admin", "Receptionniste"
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
-    // Relation OneToMany avec Reservation
-    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Reservation> reservations = new ArrayList<>();
+    public Utilisateur() {}
 
-    // Constructeurs
-    public Utilisateur() {
-    }
-
-    public Utilisateur(String nom, String prenom, String email, String motDePasse, String role) {
+    public Utilisateur(String nom, String prenom, String email, String motDePasse, Role role) {
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
@@ -44,81 +32,27 @@ public class Utilisateur {
         this.role = role;
     }
 
-    // Getters et Setters
-    public int getIdUtilisateur() {
-        return idUtilisateur;
-    }
+    // getters & setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setIdUtilisateur(int idUtilisateur) {
-        this.idUtilisateur = idUtilisateur;
-    }
+    public String getNom() { return nom; }
+    public void setNom(String nom) { this.nom = nom; }
 
-    public String getNom() {
-        return nom;
-    }
+    public String getPrenom() { return prenom; }
+    public void setPrenom(String prenom) { this.prenom = prenom; }
 
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public String getPrenom() {
-        return prenom;
-    }
+    public String getMotDePasse() { return motDePasse; }
+    public void setMotDePasse(String motDePasse) { this.motDePasse = motDePasse; }
 
-    public void setPrenom(String prenom) {
-        this.prenom = prenom;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getMotDePasse() {
-        return motDePasse;
-    }
-
-    public void setMotDePasse(String motDePasse) {
-        this.motDePasse = motDePasse;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
-    }
-
-    public List<Reservation> getReservations() {
-        return reservations;
-    }
-
-    public void setReservations(List<Reservation> reservations) {
-        this.reservations = reservations;
-    }
-
-    // Méthodes métier
-    public boolean seConnecter() {
-        // Logique de connexion
-        return true;
-    }
-
-    public void seDeconnecter() {
-        // Logique de déconnexion
-    }
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
 
     @Override
     public String toString() {
-        return "Utilisateur{" +
-                "idUtilisateur=" + idUtilisateur +
-                ", nom='" + nom + '\'' +
-                ", prenom='" + prenom + '\'' +
-                ", email='" + email + '\'' +
-                ", role='" + role + '\'' +
-                '}';
+        return "Utilisateur{" + "id=" + id + ", email='" + email + '\'' + ", role=" + role + '}';
     }
 }
